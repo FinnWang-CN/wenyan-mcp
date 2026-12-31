@@ -1,6 +1,6 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { LIST_THEMES_SCHEMA, REGISTER_THEME_SCHEMA, REMOVE_THEME_SCHEMA } from "./theme.js";
+import { BUNDLED_THEMES, LIST_THEMES_SCHEMA, REGISTER_THEME_SCHEMA, REMOVE_THEME_SCHEMA } from "./theme.js";
 import { PUBLISH_ARTICLE_SCHEMA, publishArticle } from "./publish.js";
 import pkg from "../package.json" with { type: "json" };
 import { buildMcpResponse, globalStates } from "./utils.js";
@@ -49,7 +49,8 @@ export function createServer(): Server {
                 const file = String(args.file || "");
                 const themeId = String(args.theme_id || "");
                 const appId = String(args.app_id || "");
-                return await publishArticle(contentUrl, file, content, themeId, appId, pkg.version);
+                const highlight = String(args.highlight || "");
+                return await publishArticle(contentUrl, file, content, themeId, appId, pkg.version, highlight);
             } else if (request.params.name === "list_themes") {
                 const themes = await listThemes();
                 const builtinThemes = themes.filter((theme) => theme.isBuiltin);
@@ -64,14 +65,17 @@ export function createServer(): Server {
                                 description: theme.description,
                             }),
                         })),
-                        ...customThemes.map((theme) => ({
-                            type: "text",
-                            text: JSON.stringify({
-                                id: theme.id,
-                                name: theme.name ?? theme.id,
-                                description: theme.description ?? "自定义主题，暂无描述。",
-                            }),
-                        })),
+                        ...customThemes.map((theme) => {
+                            const bundled = BUNDLED_THEMES.find((b) => b.id === theme.id);
+                            return {
+                                type: "text",
+                                text: JSON.stringify({
+                                    id: theme.id,
+                                    name: bundled?.name ?? theme.name ?? theme.id,
+                                    description: bundled?.description ?? theme.description ?? "自定义主题，暂无描述。",
+                                }),
+                            };
+                        }),
                     ],
                 };
             } else if (request.params.name === "register_theme") {

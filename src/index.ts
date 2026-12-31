@@ -2,12 +2,14 @@
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { createServer } from "./mcpServer.js";
+import { ensureBundledThemes } from "./theme.js";
 import { globalStates } from "./utils.js";
 
 /**
  * Start the server using stdio transport.
  */
 async function mainStdio() {
+    await ensureBundledThemes();
     const server = createServer();
     const transport = new StdioServerTransport();
     await server.connect(transport);

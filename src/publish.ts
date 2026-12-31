@@ -25,7 +25,12 @@ export const PUBLISH_ARTICLE_SCHEMA = {
             theme_id: {
                 type: "string",
                 description:
-                    "ID of the theme to use (e.g., default, orangeheart, rainbow, lapis, pie, maize, purple, phycat).",
+                    "ID of the theme to use (default: apple-mac; also: default, orangeheart, rainbow, lapis, pie, maize, purple, phycat).",
+            },
+            highlight: {
+                type: "string",
+                description:
+                    "Code syntax highlight theme ID (default: atom-one-dark; options: atom-one-dark, atom-one-light, github, github-dark, xcode, dracula, monokai, solarized-dark, solarized-light).",
             },
             app_id: {
                 type: "string",
@@ -36,11 +41,19 @@ export const PUBLISH_ARTICLE_SCHEMA = {
     },
 } as const;
 
-export async function publishArticle(contentUrl: string, file: string, content: string, themeId: string, appId?: string, clientVersion?: string) {
+export async function publishArticle(
+    contentUrl: string,
+    file: string,
+    content: string,
+    themeId: string,
+    appId?: string,
+    clientVersion?: string,
+    highlight?: string,
+) {
     const publishOptions = {
         file: file ? file : contentUrl,
-        theme: themeId,
-        highlight: "solarized-light",
+        theme: themeId || "apple-mac",
+        highlight: highlight || "atom-one-dark",
         macStyle: true,
         footnote: true,
         server: globalStates.serverUrl,

@@ -10,6 +10,44 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/caol64/wenyan-mcp)](https://hub.docker.com/r/caol64/wenyan-mcp)
 [![Stars](https://img.shields.io/github/stars/caol64/wenyan-mcp?style=social)](https://github.com/caol64/wenyan-mcp)
 
+## Fork 定制说明 & 多机一键安装
+
+本仓库（`FinnWang-CN/wenyan-mcp`）在原版基础上做了以下定制，方便多台电脑同步复用：
+
+- **内置 `apple-mac` 主题（Mac 官网风格）**：位于 `themes/apple-mac.css`，MCP 启动时自动注册并设为默认主题（无蓝色竖条、Bento 圆角卡片、单色键帽行内代码、圆角阴影截图、Clean Compare 表格）。
+- **默认深色终端代码高亮**：默认高亮从 `solarized-light` 切换为 `atom-one-dark`（`#282c34`），并在 `publish_article` 中新增可选 `highlight` 参数（支持 `atom-one-dark`、`atom-one-light`、`github`、`github-dark`、`xcode`、`dracula`、`monokai`、`solarized-dark`、`solarized-light`）。
+- **多机一键安装**（要求 **Node.js 20+**）：
+
+```bash
+# 方式 A：直接从 GitHub 全局安装（内置 prepare 脚本会自动编译 dist/）
+npm install -g git+https://github.com/FinnWang-CN/wenyan-mcp.git
+
+# 方式 B：克隆源码本地构建
+git clone https://github.com/FinnWang-CN/wenyan-mcp.git
+cd wenyan-mcp
+npm install
+npm run build
+```
+
+**MCP 客户端配置示例（Antigravity `~/.gemini/config/mcp_config.json` / Claude Desktop）：**
+
+```json
+{
+  "mcpServers": {
+    "wenyan-mcp": {
+      "command": "node",
+      "args": ["/path/to/wenyan-mcp/dist/index.js"],
+      "env": {
+        "WECHAT_APP_ID": "YOUR_WECHAT_APP_ID",
+        "WECHAT_APP_SECRET": "YOUR_WECHAT_APP_SECRET"
+      }
+    }
+  }
+}
+```
+
+> 提示：若使用 `npm install -g`，将 `args` 指向全局安装路径下的 `@wenyan-md/mcp/dist/index.js`（或直接 `"command": "wenyan-mcp"`，确保默认 `node` 版本 ≥ 20）。
+
 ## 简介
 
 **[文颜（Wenyan）](https://wenyan.yuzhi.tech)** 是一款多平台 Markdown 排版与发布工具，支持将 Markdown 一键转换并发布至：
