@@ -4,6 +4,7 @@
     line-height: 1.85;
     letter-spacing: 0.02em;
     color: #424245;
+    text-align: left;
     padding: 4px 8px;
 }
 
@@ -108,6 +109,7 @@
     font-size: 15px;
     line-height: 1.85;
     color: #424245;
+    text-align: left;
 }
 
 #wenyan ul {
@@ -129,6 +131,7 @@
     line-height: 1.85;
     color: #424245;
     font-size: 15px;
+    text-align: left;
 }
 
 #wenyan p code,
